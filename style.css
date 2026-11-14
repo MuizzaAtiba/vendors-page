@@ -1,0 +1,2695 @@
+/* =========================================================
+   ZEEBITES STYLESHEET
+   Burgundy and gold. One file, one section at a time, in page order:
+   ========================================================= */
+/*
+   1. Tokens and base
+   2. Header / navigation
+   3. Hero slider
+   4. Menu and order bar
+   5. Our Story
+   6. Testimonials
+   7. Seasonal specials
+   8. Contact
+   9. Footer
+   10. Reduced motion
+*/
+
+/* =========================================================
+   1. TOKENS AND BASE
+   ========================================================= */
+
+:root {
+  /* Brand */
+  --burgundy: #450001;
+  --gold: #d1b45e;
+  --cream: #f6ecd6;
+
+  /* Darker wine tones used by the hero, menu and order bar */
+  --burgundy-900: #2e0812;
+  --burgundy-800: #4a0e1c;
+  --burgundy-700: #6b1426;
+
+  /* Gold variations */
+  --gold-soft: #ecc977;
+  --gold-light: #ecd593;
+  --gold-deep: #7d6218; /* dark enough to read as text on light backgrounds */
+  --gold-tint: #f8eed9;
+
+  /* Text */
+  --ink: var(--burgundy-900);
+  --ink-soft: rgba(46, 8, 18, 0.68);
+  --line: rgba(74, 14, 28, 0.14);
+  --text: rgba(69, 0, 1, 0.82);
+
+  --font-body: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+
+  --gutter: clamp(20px, 4vw, 56px);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px; /* keeps anchor targets clear of the fixed header */
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+/* One low-specificity reset, so component classes (.menu__text, .sp-title ...)
+   can set their own margins without being cancelled by a section-wide rule. */
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Text for screen readers only (the page's <h1>) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =========================================================
+   2. HEADER / NAVIGATION
+   ========================================================= */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+}
+
+/* Solid background that fades in on scroll.
+   Kept on a pseudo-element so backdrop-filter doesn't trap the mobile menu. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(46, 8, 18, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 1px 0 rgba(214, 168, 78, 0.28);
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+}
+.site-header.is-scrolled::before {
+  opacity: 1;
+}
+
+.topbar {
+  position: absolute;
+  top: 14px;
+  right: var(--gutter);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--cream);
+  opacity: 0.9;
+  transition:
+    opacity 0.3s,
+    color 0.3s,
+    transform 0.35s var(--ease);
+}
+.topbar:hover {
+  color: var(--gold-soft);
+  opacity: 1;
+}
+.site-header.is-scrolled .topbar {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-6px);
+}
+
+.nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 112px;
+  padding: 18px var(--gutter) 0;
+  max-width: 1440px;
+  margin-inline: auto;
+  transition:
+    height 0.35s var(--ease),
+    padding 0.35s var(--ease);
+}
+.site-header.is-scrolled .nav {
+  height: 80px;
+  padding-top: 0;
+}
+
+/* On desktop the wrapper disappears so the two lists become grid columns either side of the logo */
+.nav__menu {
+  display: contents;
+}
+
+.nav__list {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 3.6vw, 3.4rem);
+}
+.nav__list--left {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+}
+.nav__list--right {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+}
+
+.nav__link {
+  color: var(--cream);
+  position: relative;
+  display: inline-block;
+  padding: 6px 0;
+  font-size: 0.98rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  transition: color 0.25s;
+}
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease);
+}
+.nav__link:hover {
+  color: var(--gold-soft);
+}
+.nav__link:hover::after,
+.nav__link.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Logo */
+.brand {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 clamp(8px, 2vw, 32px);
+}
+.brand img {
+  height: 56px;
+  width: auto;
+}
+
+.brand__mark {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  letter-spacing: 0.01em;
+  line-height: 1;
+  color: var(--cream);
+}
+.brand__mark em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+/* Hamburger (mobile only) */
+.nav__toggle {
+  display: none;
+  position: relative;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.nav__toggle span {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  height: 2px;
+  background: var(--cream);
+  border-radius: 2px;
+  transition:
+    transform 0.35s var(--ease),
+    opacity 0.2s,
+    background 0.2s;
+}
+.nav__toggle span:nth-child(1) {
+  top: 14px;
+}
+.nav__toggle span:nth-child(2) {
+  top: 21px;
+}
+.nav__toggle span:nth-child(3) {
+  top: 28px;
+}
+
+.site-header.is-open .nav__toggle span {
+  background: var(--gold);
+}
+.site-header.is-open .nav__toggle span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.site-header.is-open .nav__toggle span:nth-child(2) {
+  opacity: 0;
+}
+.site-header.is-open .nav__toggle span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* =========================================================
+   3. HERO SLIDER
+   ========================================================= */
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--burgundy-700), var(--burgundy-900));
+}
+
+.hero__slides {
+  position: absolute;
+  inset: 0;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 1.1s ease,
+    visibility 0s linear 1.1s;
+}
+.slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 1.1s ease,
+    visibility 0s;
+  z-index: 1;
+}
+
+.slide__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.08);
+  transition: transform 8s linear;
+}
+.slide.is-active .slide__img {
+  transform: scale(1);
+}
+
+/* Burgundy wash so white text stays readable on any photo */
+.slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(46, 8, 18, 0.62) 0%,
+    rgba(74, 14, 28, 0.38) 38%,
+    rgba(46, 8, 18, 0.72) 100%
+  );
+  pointer-events: none;
+}
+
+.slide__content {
+  position: absolute;
+  inset: 0;
+  color: var(--cream);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 120px var(--gutter) 90px;
+}
+
+.slide__title {
+  margin: 0;
+  max-width: 14ch;
+  font-size: clamp(2.6rem, 7.6vw, 6.4rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  text-shadow: 0 2px 28px rgba(30, 4, 10, 0.35);
+}
+
+.slide__text {
+  margin: 1.3rem 0 0;
+  max-width: 44ch;
+  font-size: clamp(1rem, 1.9vw, 1.35rem);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+  text-shadow: 0 1px 14px rgba(30, 4, 10, 0.45);
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 2.3rem;
+  padding: 0.95rem 2.3rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--cream);
+  border: 1.5px solid var(--gold);
+  border-radius: 999px;
+  background: rgba(46, 8, 18, 0.25);
+  transition:
+    background 0.3s,
+    color 0.3s,
+    transform 0.3s var(--ease);
+}
+.btn:hover {
+  background: var(--gold);
+  color: var(--burgundy-900);
+  transform: translateY(-2px);
+}
+.btn:active {
+  transform: translateY(0);
+}
+
+/* Staggered text entrance on the active slide */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s var(--ease),
+    background 0.3s,
+    color 0.3s;
+}
+.slide.is-active .reveal {
+  opacity: 1;
+  transform: none;
+  transition-delay:
+    calc(0.35s + var(--i, 0) * 0.14s), calc(0.35s + var(--i, 0) * 0.14s), 0s, 0s;
+}
+/* keep button hover instant (delay only applies to the entrance) */
+.slide.is-active .btn.reveal:hover {
+  transition-delay: 0s;
+}
+
+/* Dots */
+.hero__dots {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(22px, 4vh, 40px);
+  z-index: 5;
+  display: flex;
+  gap: 14px;
+  transform: translateX(-50%);
+}
+
+.dot {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.dot::before {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(251, 243, 228, 0.85);
+  border: 1.5px solid transparent;
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.3s var(--ease),
+    height 0.3s var(--ease),
+    background 0.3s,
+    border-color 0.3s;
+}
+.dot:hover::before {
+  background: var(--gold-soft);
+}
+.dot.is-active::before {
+  width: 12px;
+  height: 12px;
+  background: transparent;
+  border-color: var(--gold);
+}
+
+/* =========================================================
+   HEADER AND HERO: RESPONSIVE
+   ========================================================= */
+
+/* Tablet & below: logo left, hamburger right, full-screen menu */
+@media (max-width: 960px) {
+  .topbar {
+    display: none;
+  }
+
+  .nav {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    height: 84px;
+    padding-top: 0;
+  }
+  .site-header.is-scrolled .nav {
+    height: 72px;
+  }
+
+  .brand {
+    grid-column: 1;
+    padding: 0;
+  }
+  .nav__toggle {
+    display: block;
+    grid-column: 2;
+    grid-row: 1;
+    margin-right: -10px;
+  }
+
+  .nav__menu {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.2rem;
+    padding: 100px var(--gutter) 60px;
+    background: radial-gradient(
+      circle at 50% 0%,
+      var(--burgundy-700) 0%,
+      var(--burgundy-900) 70%
+    );
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.35s ease,
+      visibility 0s linear 0.35s;
+  }
+  .site-header.is-open .nav__menu {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 0.35s ease,
+      visibility 0s;
+  }
+
+  .nav__list,
+  .nav__list--left,
+  .nav__list--right {
+    flex-direction: column;
+    gap: 1.5rem;
+    grid-column: auto;
+    grid-row: auto;
+    justify-self: auto;
+  }
+
+  .nav__link {
+    font-size: 1.7rem;
+    font-weight: 500;
+  }
+
+  /* menu links slide up as it opens */
+  .nav__list li {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.4s ease,
+      transform 0.4s var(--ease);
+  }
+  .site-header.is-open .nav__list li {
+    opacity: 1;
+    transform: none;
+  }
+  .site-header.is-open .nav__list li:nth-child(1) {
+    transition-delay: 0.08s;
+  }
+  .site-header.is-open .nav__list li:nth-child(2) {
+    transition-delay: 0.14s;
+  }
+  .site-header.is-open .nav__list li:nth-child(3) {
+    transition-delay: 0.2s;
+  }
+  .site-header.is-open .nav__list--right li:nth-child(1) {
+    transition-delay: 0.26s;
+  }
+  .site-header.is-open .nav__list--right li:nth-child(2) {
+    transition-delay: 0.32s;
+  }
+  .site-header.is-open .nav__list--right li:nth-child(3) {
+    transition-delay: 0.38s;
+  }
+}
+
+@media (max-width: 600px) {
+  .slide__title {
+    max-width: 11ch;
+  }
+  .slide__content {
+    padding-top: 100px;
+    padding-bottom: 80px;
+  }
+  .btn {
+    margin-top: 1.8rem;
+    padding: 0.9rem 2rem;
+  }
+}
+
+/* Short landscape phones */
+@media (max-height: 520px) and (orientation: landscape) {
+  .slide__title {
+    font-size: clamp(2rem, 6vw, 3.2rem);
+  }
+  .slide__text {
+    margin-top: 0.7rem;
+  }
+  .btn {
+    margin-top: 1.1rem;
+  }
+}
+
+/* =========================================================
+   4. MENU
+   White section: category tiles, photo + dish lists. The order bar is part of it.
+   ========================================================= */
+/* =========================================================
+   SECTION LAYOUT AND HEADING
+   ========================================================= */
+.menu {
+  padding: clamp(72px, 10vw, 130px) var(--gutter) clamp(130px, 14vw, 190px);
+  background: #fff;
+  color: var(--ink);
+}
+
+.menu__inner {
+  max-width: 1160px;
+  margin-inline: auto;
+}
+
+.menu :focus-visible,
+.order-bar :focus-visible {
+  outline: 2px solid var(--burgundy-700);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.order-bar :focus-visible {
+  outline-color: var(--gold);
+}
+
+/* ---------- Heading ---------- */
+.menu__head {
+  text-align: center;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+.menu__title {
+  font-size: clamp(2.2rem, 5.6vw, 4.2rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  color: var(--burgundy-800);
+}
+.menu__text {
+  max-width: 50ch;
+  margin: 1.1rem auto 0;
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  line-height: 1.55;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+
+/* =========================================================
+   CATEGORY TILES
+   ========================================================= */
+.tiles {
+  display: grid;
+  gap: 14px;
+  margin-bottom: clamp(4rem, 8vw, 7rem);
+}
+
+.tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 8;
+  overflow: hidden;
+  border-radius: 6px;
+  background: linear-gradient(
+    160deg,
+    var(--burgundy-700),
+    var(--burgundy-900)
+  ); /* shows if image is missing */
+}
+.tile__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease);
+}
+/* burgundy wash, same idea as the hero overlay */
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(46, 8, 18, 0.82) 0%,
+    rgba(74, 14, 28, 0.25) 55%,
+    rgba(74, 14, 28, 0) 100%
+  );
+}
+.tile__label {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 18px;
+  z-index: 1;
+  display: grid;
+  gap: 2px;
+  color: var(--cream);
+}
+.tile__count {
+  font-size: 0.85rem;
+  color: var(--gold-soft);
+}
+.tile__name {
+  font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+@media (hover: hover) {
+  .tile:hover .tile__img {
+    transform: scale(1.06);
+  }
+}
+
+@media (min-width: 600px) {
+  .tiles {
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(12px, 2vw, 24px);
+  }
+  .tile {
+    aspect-ratio: 4 / 3.2;
+  }
+  .tile__label {
+    left: 16px;
+    bottom: 14px;
+  }
+}
+
+/* =========================================================
+   CATEGORY BLOCK: photo + list
+   ========================================================= */
+.cat {
+  display: grid;
+  gap: 1.75rem;
+}
+.cat + .cat {
+  margin-top: clamp(3.5rem, 8vw, 7rem);
+}
+
+.cat__photo {
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  border-radius: 6px;
+  background: linear-gradient(160deg, var(--burgundy-700), var(--burgundy-900));
+}
+.cat__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Title with a dashed rule running out to the edge */
+.cat__title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.3rem, 2.4vw, 1.6rem);
+  font-weight: 600;
+  color: var(--burgundy-800);
+}
+.cat__title::after {
+  content: "";
+  flex: 1;
+  border-top: 1.5px dashed rgba(143, 100, 20, 0.45);
+}
+
+@media (min-width: 860px) {
+  .cat {
+    grid-template-columns: 5fr 6fr;
+    gap: clamp(2.5rem, 6vw, 5.5rem);
+    align-items: center;
+  }
+  .cat--reverse {
+    grid-template-columns: 6fr 5fr;
+  }
+  .cat--reverse .cat__photo {
+    order: 2;
+  }
+
+  .cat__photo {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+/* =========================================================
+   DISH ROWS
+   ========================================================= */
+.item {
+  border-bottom: 1px solid var(--line);
+}
+.item:last-child {
+  border-bottom: 0;
+}
+
+/* Highlight strip above a dish */
+.item__flag {
+  margin-top: 0.9rem;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--gold-deep);
+  background: var(--gold-tint);
+  border-radius: 4px;
+}
+
+.item__row {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  column-gap: 14px;
+  row-gap: 0.85rem;
+  align-items: start;
+  padding: 1.1rem 0;
+}
+
+.item__thumb {
+  grid-row: 1;
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 50%;
+  background: linear-gradient(160deg, var(--burgundy-700), var(--burgundy-900));
+  box-shadow:
+    0 0 0 1.5px #fff,
+    0 0 0 2.5px rgba(214, 168, 78, 0.7);
+}
+
+.item__name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.item__desc {
+  margin-top: 0.25rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.item__unit {
+  margin-top: 0.3rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--gold-deep);
+}
+
+/* Price + button: stacked on the right on wider screens */
+.item__buy {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.item__price {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--burgundy-700);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.item__action {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+}
+
+@media (min-width: 560px) {
+  .item__row {
+    grid-template-columns: 64px 1fr auto;
+    column-gap: 18px;
+    align-items: center;
+  }
+  .item__thumb {
+    width: 64px;
+    height: 64px;
+  }
+
+  .item__buy {
+    grid-column: 3;
+    grid-row: 1;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.6rem;
+  }
+}
+
+/* ---------- Order button (same language as the hero button) ---------- */
+.order-btn {
+  padding: 0.55rem 1.4rem;
+  font: 600 0.9rem/1 var(--font-body);
+  letter-spacing: 0.04em;
+  color: var(--burgundy-700);
+  background: transparent;
+  border: 1.5px solid var(--burgundy-700);
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s,
+    transform 0.3s var(--ease);
+}
+.order-btn:hover {
+  background: var(--burgundy-700);
+  color: var(--cream);
+  transform: translateY(-1px);
+}
+.order-btn:active {
+  transform: translateY(0);
+}
+.order-btn[hidden] {
+  display: none;
+}
+
+/* ---------- Quantity stepper (replaces the button once added) ---------- */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1.5px solid var(--burgundy-700);
+  border-radius: 999px;
+  animation: stepper-in 0.3s var(--ease);
+}
+.stepper[hidden] {
+  display: none;
+}
+
+.stepper__btn {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font: 500 1.2rem/1 var(--font-body);
+  color: var(--burgundy-700);
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.stepper__btn:hover {
+  background: var(--burgundy-700);
+  color: var(--cream);
+}
+
+.stepper__qty {
+  min-width: 2ch;
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes stepper-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* =========================================================
+   ORDER BAR (stays burgundy so it stands out on white)
+   ========================================================= */
+.order-bar {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(620px, calc(100% - 32px));
+  padding: 10px 10px 10px 26px;
+  color: var(--cream);
+  background: rgba(46, 8, 18, 0.96);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid var(--gold);
+  border-radius: 999px;
+  box-shadow: 0 18px 44px rgba(46, 8, 18, 0.35);
+  visibility: hidden;
+  transform: translate(-50%, calc(100% + 48px));
+  transition:
+    transform 0.45s var(--ease),
+    visibility 0s linear 0.45s;
+}
+.order-bar.is-visible {
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition:
+    transform 0.45s var(--ease),
+    visibility 0s;
+}
+
+.order-bar__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.order-bar__count {
+  font-size: 0.82rem;
+  opacity: 0.8;
+}
+.order-bar__total {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--gold-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.order-bar__clear {
+  padding: 8px 6px;
+  font: 500 0.88rem/1 var(--font-body);
+  color: var(--cream);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  opacity: 0.75;
+  cursor: pointer;
+  transition:
+    opacity 0.2s,
+    color 0.2s;
+}
+.order-bar__clear:hover {
+  opacity: 1;
+  color: var(--gold-soft);
+}
+
+.order-bar__send {
+  flex-shrink: 0;
+  padding: 0.9rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--burgundy-900);
+  background: var(--gold);
+  border-radius: 999px;
+  text-decoration: none;
+  transition:
+    background 0.25s,
+    transform 0.25s var(--ease);
+}
+.order-bar__send:hover {
+  background: var(--gold-soft);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 480px) {
+  .order-bar {
+    padding-left: 20px;
+    gap: 10px;
+  }
+  .order-bar__long {
+    display: none;
+  }
+  .order-bar__send {
+    padding: 0.85rem 1.2rem;
+  }
+}
+
+/* =========================================================
+   5. OUR STORY
+   ========================================================= */
+.story {
+  --story-ivory: #fbf6ec;
+  --story-text: rgba(69, 0, 1, 0.78);
+
+  color: var(--burgundy);
+}
+
+/* =========================================================
+   INTRO: copy + arch image
+   ========================================================= */
+.story__light {
+  padding: clamp(72px, 10vw, 140px) var(--gutter) clamp(72px, 10vw, 130px);
+  background: var(--story-ivory);
+  overflow-x: clip; /* the gold frame and inset image poke out slightly */
+}
+
+.story__wrap {
+  max-width: 1160px;
+  margin-inline: auto;
+}
+
+.story__intro {
+  display: grid;
+  gap: clamp(3rem, 7vw, 4.5rem);
+  align-items: center;
+}
+
+/* Label with a gold rule in front */
+.story__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+.story__label::before {
+  content: "";
+  width: 44px;
+  height: 1.5px;
+  background: var(--gold);
+}
+
+.story__title {
+  margin-top: 1.25rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 5.4vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.story__title em {
+  font-style: italic;
+  color: var(--gold-deep);
+}
+
+.story__text {
+  max-width: 50ch;
+  margin-top: 1.5rem;
+  font-size: clamp(1rem, 1.4vw, 1.1rem);
+  line-height: 1.75;
+  color: var(--story-text);
+}
+.story__text + .story__text {
+  margin-top: 1.1rem;
+}
+
+/* ---------- Image composition ---------- */
+.story__media {
+  position: relative;
+  width: min(100%, 470px);
+  margin-inline: auto;
+  padding: 16px 16px 12% 0; /* room for the gold frame and the inset image */
+}
+
+/* Arch-shaped main photo with an offset gold outline behind it */
+.story__arch {
+  position: relative;
+}
+.story__arch::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--gold);
+  border-radius: 999px 999px 0 0;
+  transform: translate(16px, -16px);
+}
+.story__arch img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 999px 999px 0 0;
+  background: linear-gradient(
+    160deg,
+    #6b1426,
+    var(--burgundy)
+  ); /* shows if image is missing */
+}
+
+/* Round inset photo overlapping the arch (echoes the round plates on the menu) */
+.story__inset {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 40%;
+  aspect-ratio: 1;
+  z-index: 2;
+  border: 8px solid var(--story-ivory);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px var(--gold);
+  overflow: hidden;
+  background: linear-gradient(160deg, #6b1426, var(--burgundy));
+}
+.story__inset img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* =========================================================
+   GALLERY TRIO
+   ========================================================= */
+.story__trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(12px, 2.5vw, 32px);
+  margin-top: clamp(4rem, 8vw, 7rem);
+}
+
+.story__card figure {
+  overflow: hidden;
+}
+
+.story__card img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 4px;
+  background: linear-gradient(160deg, #6b1426, var(--burgundy));
+  transition: transform 0.8s var(--ease);
+}
+
+.story__card figcaption {
+  display: grid;
+  gap: 0.2rem;
+  margin-top: 1rem;
+}
+.story__card strong {
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  font-weight: 500;
+}
+.story__card span {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--story-text);
+}
+
+/* middle card sits a little lower for rhythm */
+@media (min-width: 701px) {
+  .story__card:nth-child(2) {
+    margin-top: clamp(1.5rem, 4vw, 3.5rem);
+  }
+}
+
+@media (hover: hover) {
+  .story__card:hover img {
+    transform: scale(1.04);
+  }
+}
+
+/* =========================================================
+   BURGUNDY BAND
+   ========================================================= */
+.story__band {
+  display: grid;
+  background: var(--burgundy);
+  color: var(--cream);
+}
+
+.story__band-copy {
+  /* left edge lines up with the content above, even on very wide screens */
+  padding: clamp(64px, 9vw, 120px) var(--gutter);
+  align-self: center;
+}
+
+.story__band-title {
+  max-width: 14ch;
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.story__band-text {
+  max-width: 44ch;
+  margin-top: 1.25rem;
+  font-size: clamp(1rem, 1.4vw, 1.1rem);
+  line-height: 1.7;
+  color: rgba(246, 236, 214, 0.82);
+}
+
+.story__values {
+  max-width: 520px;
+  margin-top: 2.25rem;
+}
+.story__values li {
+  display: grid;
+  gap: 0.2rem;
+  padding: 1rem 0;
+  border-top: 1px solid rgba(209, 180, 94, 0.35);
+}
+.story__values li:last-child {
+  border-bottom: 1px solid rgba(209, 180, 94, 0.35);
+}
+.story__values strong {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+.story__values span {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: rgba(246, 236, 214, 0.82);
+}
+
+/* Outlined pill, same language as the hero button */
+.story__btn {
+  display: inline-block;
+  margin-top: 2.25rem;
+  padding: 0.9rem 2.2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--cream);
+  border: 1.5px solid var(--gold);
+  border-radius: 999px;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    transform 0.3s var(--ease);
+}
+.story__btn:hover {
+  background: var(--gold);
+  color: var(--burgundy);
+  transform: translateY(-2px);
+}
+.story__btn:active {
+  transform: translateY(0);
+}
+
+.story__band-img {
+  min-height: 340px;
+}
+.story__band-img img {
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  object-fit: cover;
+  background: linear-gradient(160deg, #6b1426, #2e0812);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+/* Intro + band side by side */
+@media (min-width: 900px) {
+  .story__intro {
+    grid-template-columns: 6fr 5fr;
+    gap: clamp(3rem, 7vw, 7rem);
+  }
+  .story__media {
+    margin-inline: 0 auto;
+  }
+
+  .story__inset {
+    left: -10%;
+  }
+}
+
+@media (min-width: 860px) {
+  .story__band {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .story__band-copy {
+    padding-left: max(var(--gutter), calc((100% - 1160px) / 2));
+    padding-right: clamp(32px, 5vw, 80px);
+  }
+
+  .story__band-img {
+    min-height: 560px;
+  }
+}
+
+/* Phones: the three cards become a swipeable row */
+@media (max-width: 700px) {
+  .story__trio {
+    display: flex;
+    gap: 14px;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    padding-bottom: 0.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .story__trio::-webkit-scrollbar {
+    display: none;
+  }
+
+  .story__card {
+    flex: 0 0 74%;
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 480px) {
+  .story__arch::before {
+    transform: translate(10px, -10px);
+  }
+  .story__media {
+    padding: 10px 10px 12% 0;
+  }
+  .story__inset {
+    border-width: 6px;
+  }
+}
+
+/* =========================================================
+   6. TESTIMONIALS
+   ========================================================= */
+.reviews {
+  --rv-cream: #faf4e6;
+  --rv-text: rgba(69, 0, 1, 0.78);
+  --rv-muted: rgba(69, 0, 1, 0.6);
+  --rv-gap: 20px;
+  --rv-radius: 22px;
+
+  padding: clamp(72px, 10vw, 130px) var(--gutter);
+  color: var(--burgundy);
+  background: #fff;
+}
+
+.reviews :focus-visible {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.reviews__inner {
+  max-width: 1160px;
+  margin-inline: auto;
+}
+
+/* =========================================================
+   HEADING
+   ========================================================= */
+.reviews__head {
+  text-align: center;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+/* Small pill label with a gold dot */
+.reviews__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 1.05rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  border: 1px solid rgba(69, 0, 1, 0.2);
+  border-radius: 999px;
+}
+.reviews__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.reviews__title {
+  margin-top: 1.4rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 6vw, 4.6rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.reviews__sub {
+  max-width: 44ch;
+  margin: 1rem auto 0;
+  font-size: clamp(1rem, 1.5vw, 1.1rem);
+  line-height: 1.6;
+  color: var(--rv-text);
+  text-wrap: balance;
+}
+
+/* =========================================================
+   LAYOUT
+   Phones: one column. Tablets: two columns (CSS columns).
+   Desktop: three staggered columns.
+   ========================================================= */
+
+/* Phones (default): a simple stack */
+.reviews__cols {
+  display: grid;
+  gap: var(--rv-gap);
+}
+.reviews__col {
+  display: contents; /* the cards stack directly inside .reviews__cols */
+}
+
+/* Tablet: two flowing columns */
+@media (min-width: 640px) {
+  .reviews__cols {
+    display: block;
+    column-count: 2;
+    column-gap: var(--rv-gap);
+  }
+  .rcard,
+  .rphoto {
+    break-inside: avoid;
+    margin-bottom: var(--rv-gap);
+  }
+}
+
+/* Desktop: three columns, outer two start lower (like the reference) */
+@media (min-width: 1000px) {
+  .reviews__cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+    gap: var(--rv-gap);
+    column-count: auto;
+  }
+  .reviews__col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rv-gap);
+  }
+  .reviews__col:nth-child(odd) {
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .rcard,
+  .rphoto {
+    margin-bottom: 0;
+  }
+}
+
+/* =========================================================
+   REVIEW CARD
+   ========================================================= */
+.rcard {
+  position: relative;
+  padding: 24px 24px 26px;
+  background: var(--rv-cream);
+  border: 1px solid rgba(209, 180, 94, 0.35);
+  border-radius: var(--rv-radius);
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s,
+    transform 0.3s var(--ease);
+}
+
+/* Decorative quote mark, top right */
+.rcard__quote {
+  position: absolute;
+  top: 14px;
+  right: 22px;
+  font-family: var(--font-serif);
+  font-size: 4rem;
+  line-height: 1;
+  color: var(--gold);
+  opacity: 0.85;
+  user-select: none;
+}
+
+/* Avatar on top, name and role beside it */
+.rcard__who {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-right: 3rem; /* keeps text clear of the quote mark */
+}
+
+.avatar {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #6b1426, var(--burgundy));
+  box-shadow:
+    0 0 0 2px var(--rv-cream),
+    0 0 0 3.5px rgba(209, 180, 94, 0.8);
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* shown by JS if the image is missing */
+.avatar--initials {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+}
+
+.rcard__name {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.rcard__role {
+  margin-top: 0.1rem;
+  font-size: 0.85rem;
+  color: var(--rv-muted);
+}
+
+.rcard__text {
+  margin-top: 1.25rem;
+  font-size: 0.97rem;
+  line-height: 1.65;
+  color: var(--rv-text);
+}
+.rcard__text p + p {
+  margin-top: 0.7rem;
+}
+
+/* =========================================================
+   PHOTO CARD
+   ========================================================= */
+.rphoto {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1 / 1.08;
+  color: #fff;
+  border-radius: var(--rv-radius);
+  background: linear-gradient(
+    160deg,
+    #6b1426,
+    var(--burgundy)
+  ); /* shows if image is missing */
+  transition: transform 0.3s var(--ease);
+}
+
+.rphoto__img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease);
+}
+
+/* burgundy wash so the text is always readable */
+.rphoto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    0deg,
+    rgba(69, 0, 1, 0.9) 0%,
+    rgba(69, 0, 1, 0.45) 45%,
+    rgba(69, 0, 1, 0.1) 75%,
+    rgba(69, 0, 1, 0.35) 100%
+  );
+}
+
+/* Wordmark top left, same style as the site logo */
+.rphoto__brand {
+  position: absolute;
+  top: 20px;
+  left: 22px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+.rphoto__brand em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.rphoto__body {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 22px;
+}
+
+.rphoto__tag {
+  display: inline-block;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: #ecd593;
+  border: 1px solid rgba(209, 180, 94, 0.7);
+  border-radius: 999px;
+}
+
+.rphoto__title {
+  margin-top: 0.8rem;
+  max-width: 14ch;
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 2.4vw, 2rem);
+  font-weight: 500;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+/* Subtle hover (only on devices that can hover) */
+@media (hover: hover) {
+  .rcard:hover {
+    border-color: var(--gold);
+    box-shadow: 0 14px 34px rgba(69, 0, 1, 0.08);
+    transform: translateY(-3px);
+  }
+  .rphoto:hover .rphoto__img {
+    transform: scale(1.05);
+  }
+}
+
+/* =========================================================
+   SHOW-MORE BUTTON (phones only, controlled by JS)
+   ========================================================= */
+.reviews__more {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.75rem;
+}
+.reviews__more[hidden] {
+  display: none;
+}
+
+/* Outlined pill, same language as the Order buttons */
+.reviews__more-btn {
+  padding: 0.85rem 2rem;
+  font: 600 0.95rem/1 var(--font-body);
+  letter-spacing: 0.04em;
+  color: var(--burgundy);
+  background: transparent;
+  border: 1.5px solid var(--burgundy);
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.reviews__more-btn:hover {
+  background: var(--burgundy);
+  color: #fff;
+}
+
+/* Cards hidden on phones until "Show more" is pressed */
+.rcard.is-extra,
+.rphoto.is-extra {
+  display: none;
+}
+
+/* =========================================================
+   SCROLL REVEAL (only active when JS is running)
+   ========================================================= */
+.reviews--js .rcard,
+.reviews--js .rphoto {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s ease var(--delay, 0ms),
+    transform 0.7s var(--ease) var(--delay, 0ms),
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.reviews--js .rcard.is-visible,
+.reviews--js .rphoto.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: hover) {
+  .reviews--js .rcard.is-visible:hover {
+    transform: translateY(-3px);
+    transition-delay: 0ms;
+  }
+}
+
+/* =========================================================
+   7. SEASONAL SPECIALS
+   ========================================================= */
+.sp {
+  color: var(--burgundy);
+  background-color: #e9dcc5;
+  /* Layers, top to bottom: your photo, then soft warm glows as a fallback.
+     If images/seasonal-bg.jpg is missing, only the glows show. */
+  background-image:
+    url("images/seasonal-bg.jpg"),
+    radial-gradient(
+      60% 40% at 12% 18%,
+      rgba(255, 255, 255, 0.8),
+      transparent 70%
+    ),
+    radial-gradient(
+      50% 35% at 88% 32%,
+      rgba(190, 140, 90, 0.35),
+      transparent 70%
+    ),
+    radial-gradient(
+      60% 40% at 18% 82%,
+      rgba(140, 80, 50, 0.28),
+      transparent 70%
+    ),
+    linear-gradient(180deg, #f1e8d6, #dfcdb0);
+  background-size:
+    cover,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%;
+  background-attachment: fixed, scroll, scroll, scroll, scroll;
+  background-position: center;
+}
+
+.sp :focus-visible {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.sp-wrap {
+  max-width: 1080px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* =========================================================
+   BUTTONS (outlined pill, same family as the rest of the site)
+   ========================================================= */
+.sp-btn {
+  display: inline-block;
+  padding: 0.8rem 1.9rem;
+  font: 600 0.92rem/1 var(--font-body);
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: var(--burgundy);
+  background: transparent;
+  border: 1.5px solid var(--burgundy);
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s,
+    transform 0.3s var(--ease);
+}
+.sp-btn:hover {
+  background: var(--burgundy);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.sp-btn:active {
+  transform: translateY(0);
+}
+
+.sp-btn--small {
+  padding: 0.6rem 1.35rem;
+  font-size: 0.85rem;
+}
+
+/* gold version for use on photos and dark backgrounds */
+.sp-btn--gold {
+  color: var(--burgundy);
+  background: var(--gold);
+  border-color: var(--gold);
+}
+.sp-btn--gold:hover {
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+  color: var(--burgundy);
+}
+
+/* =========================================================
+   TITLE
+   ========================================================= */
+.sp-hero {
+  max-width: 1080px;
+  margin-inline: auto;
+  padding: clamp(16px, 3vw, 40px) var(--gutter) clamp(36px, 6vw, 72px);
+  text-align: center;
+}
+
+.sp-hero__label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+/* Huge, tight, two-line title. A couple of letters are italic for contrast. */
+.sp-title {
+  margin-top: clamp(0.4rem, 1.5vw, 1rem);
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: clamp(5rem, 20vw, 13.5rem);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  text-transform: lowercase;
+  color: var(--burgundy);
+}
+.sp-title__line {
+  display: block;
+}
+.sp-title em {
+  font-style: italic;
+  font-weight: 800;
+  padding-right: 0.02em;
+}
+
+.sp-hero__sub {
+  margin-top: clamp(1.2rem, 3vw, 2rem);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.5rem, 3.4vw, 2.4rem);
+  line-height: 1.1;
+}
+
+.sp-hero__text {
+  max-width: 36ch;
+  margin: 0.8rem auto 0;
+  font-size: clamp(1rem, 1.5vw, 1.12rem);
+  line-height: 1.6;
+  color: var(--text);
+}
+
+/* =========================================================
+   DISH CARDS
+   Each card is a square photo. The name sits in one top corner,
+   the price block in the opposite bottom corner.
+   ========================================================= */
+.sp-boxes {
+  padding-bottom: clamp(56px, 8vw, 104px);
+}
+
+.sp-grid {
+  display: grid;
+  gap: clamp(14px, 2vw, 22px);
+  max-width: 560px; /* phones and small tablets: one card per row */
+  margin-inline: auto;
+}
+
+@media (min-width: 860px) {
+  .sp-grid {
+    grid-template-columns: 1fr 1fr;
+    max-width: none;
+  }
+}
+
+.dish {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  color: var(--burgundy);
+  box-shadow: 0 18px 40px rgba(69, 0, 1, 0.14);
+  /* lets the text size itself from the card's width (cqi units below) */
+  container-type: inline-size;
+  /* shows if the photo is missing */
+  background: linear-gradient(160deg, #e7d6b8, #c9a77a);
+}
+
+.dish__img {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease);
+}
+
+/* Soft cream glow behind the name (top corner) and a burgundy
+   shade behind the price (opposite bottom corner), so text is always readable */
+.dish::before,
+.dish::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.dish::before {
+  z-index: -2;
+  background: radial-gradient(
+    115% 90% at 0% 0%,
+    rgba(246, 236, 214, 0.96) 0%,
+    rgba(246, 236, 214, 0.86) 34%,
+    rgba(246, 236, 214, 0) 68%
+  );
+}
+.dish::after {
+  z-index: -1;
+  background: radial-gradient(
+    95% 70% at 100% 100%,
+    rgba(69, 0, 1, 0.88) 0%,
+    rgba(69, 0, 1, 0.6) 32%,
+    rgba(69, 0, 1, 0) 66%
+  );
+}
+
+/* ---------- Name + contents (top corner) ---------- */
+.dish__top {
+  position: absolute;
+  top: 6cqi;
+  left: 6cqi;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.dish__name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 8.6cqi, 3.2rem);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.dish__name span,
+.dish__name em {
+  display: block;
+}
+.dish__name em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--gold-deep);
+}
+
+.dish__list,
+.dish__text {
+  margin-top: 1rem;
+  font-size: clamp(0.82rem, 3.1cqi, 1rem);
+  line-height: 1.45;
+  color: var(--text);
+}
+.dish__list b,
+.dish__text b {
+  font-weight: 700;
+  color: var(--burgundy);
+}
+.dish__text {
+  max-width: 26ch;
+}
+
+/* ---------- Price + button (opposite bottom corner) ---------- */
+.dish__foot {
+  position: absolute;
+  right: 6cqi;
+  bottom: 6cqi;
+  display: grid;
+  justify-items: end;
+  gap: 0.35rem;
+  max-width: 55%;
+  text-align: right;
+  color: var(--cream);
+}
+.dish__price {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 9cqi, 3.2rem);
+  font-weight: 700;
+  line-height: 1;
+}
+.dish__for {
+  margin-bottom: 0.45rem;
+  font-size: clamp(0.8rem, 2.9cqi, 0.95rem);
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--gold-light);
+}
+
+/* ---------- Right-hand cards: mirror everything ---------- */
+.dish--right::before {
+  background: radial-gradient(
+    115% 90% at 100% 0%,
+    rgba(246, 236, 214, 0.96) 0%,
+    rgba(246, 236, 214, 0.86) 34%,
+    rgba(246, 236, 214, 0) 68%
+  );
+}
+.dish--right::after {
+  background: radial-gradient(
+    95% 70% at 0% 100%,
+    rgba(69, 0, 1, 0.88) 0%,
+    rgba(69, 0, 1, 0.6) 32%,
+    rgba(69, 0, 1, 0) 66%
+  );
+}
+.dish--right .dish__top {
+  left: auto;
+  right: 6cqi;
+  align-items: flex-end;
+  text-align: right;
+}
+.dish--right .dish__foot {
+  right: auto;
+  left: 6cqi;
+  justify-items: start;
+  text-align: left;
+}
+
+/* ---------- Wide card (half pan) ---------- */
+@media (min-width: 860px) {
+  .dish--wide {
+    grid-column: 1 / -1;
+    aspect-ratio: 2.5 / 1;
+  }
+  .dish--wide .dish__foot {
+    max-width: 40%;
+  }
+}
+
+@media (hover: hover) {
+  .dish:hover .dish__img {
+    transform: scale(1.04);
+  }
+}
+
+/* =========================================================
+   8. CONTACT
+   ========================================================= */
+.contact {
+  --ct-text: rgba(246, 236, 214, 0.8);
+  --ct-muted: rgba(246, 236, 214, 0.62);
+  --ct-line: rgba(246, 236, 214, 0.35);
+
+  padding: clamp(72px, 9vw, 130px) var(--gutter);
+  color: var(--cream);
+  background: var(--burgundy);
+}
+
+.contact__inner {
+  display: grid;
+  gap: clamp(3.5rem, 8vw, 5rem);
+  max-width: 1320px;
+  margin-inline: auto;
+}
+
+/* =========================================================
+   LEFT: OVERSIZED HEADING + ORNAMENT
+   ========================================================= */
+.contact__title {
+  position: relative; /* the ornament is positioned against this */
+  font-family: var(--font-serif);
+  font-size: clamp(3.8rem, 19vw, 7rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+.contact__line {
+  display: block;
+}
+
+/* the middle line steps in, like the reference */
+.contact__line--indent {
+  margin-left: 0.62em;
+}
+
+/* Gold circle + thin half-circle outline, sized with the heading (em units) */
+.contact__ornament {
+  position: absolute;
+  top: 0.04em;
+  left: 3.35em;
+  width: 0.95em;
+  height: auto;
+  overflow: visible;
+}
+.contact__ornament-dot {
+  fill: var(--gold);
+}
+.contact__ornament-arc {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  opacity: 0.7;
+}
+
+/* =========================================================
+   RIGHT: FORM (labels sit on the line, bottom border only)
+   ========================================================= */
+.contact__form {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.contact__pair {
+  display: grid;
+  gap: 1.75rem 2.5rem;
+}
+
+.field {
+  display: block;
+}
+
+.field__label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 1rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ct-muted);
+  transition: color 0.25s;
+}
+.field:focus-within .field__label {
+  color: var(--gold);
+}
+
+/* small gold star for required fields */
+.field__req {
+  font-size: 1rem;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--gold);
+}
+
+.field__input {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 0 0.7rem;
+  font: 400 1.05rem/1.45 var(--font-body);
+  color: var(--cream);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--ct-line);
+  border-radius: 0;
+  outline: none;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.field__input:hover {
+  border-bottom-color: rgba(246, 236, 214, 0.65);
+}
+.field__input:focus {
+  border-bottom-color: var(--gold);
+  box-shadow: 0 1px 0 var(--gold);
+}
+
+/* keep browser autofill from turning fields white */
+.field__input:-webkit-autofill {
+  -webkit-text-fill-color: var(--cream);
+  caret-color: var(--cream);
+  box-shadow: 0 0 0 1000px var(--burgundy) inset;
+}
+
+/* message box grows as the customer types (see script.js) */
+textarea.field__input {
+  min-height: 3.4rem;
+  resize: none;
+  overflow: hidden;
+}
+
+/* ---------- Note + arrow ---------- */
+.contact__actions {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+}
+
+.contact__note {
+  max-width: 34ch;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--ct-muted);
+}
+
+/* Thin arrow, bottom right of the form */
+.contact__send {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  margin-right: -8px;
+  padding: 12px 8px;
+  color: var(--cream);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.contact__send svg {
+  width: 52px;
+  height: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.35s var(--ease);
+}
+.contact__send:hover {
+  color: var(--gold);
+}
+.contact__send:hover svg {
+  transform: translateX(6px);
+}
+
+.contact__status {
+  min-height: 1.4em;
+  font-size: 0.95rem;
+  color: var(--gold);
+}
+.contact__status a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* =========================================================
+   RIGHT: CONTACT DETAILS (under the form)
+   Two columns of small uppercase text, aligned to the right
+   ========================================================= */
+.contact__details {
+  display: grid;
+  gap: 2.25rem;
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  line-height: 1.65;
+  text-transform: uppercase;
+  color: var(--ct-text);
+}
+
+.detail__title {
+  margin-bottom: 1.25rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+}
+
+.detail a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(209, 180, 94, 0.5);
+  transition:
+    color 0.25s,
+    border-color 0.25s;
+}
+.detail a:hover {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+/* Tablet and up: email + phone side by side, details in two columns */
+@media (min-width: 560px) {
+  .contact__pair {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .contact__details {
+    grid-template-columns: 1fr 1fr;
+    text-align: right;
+  }
+}
+
+/* Desktop: heading left, form right, details pinned to the bottom */
+@media (min-width: 960px) {
+  .contact__inner {
+    grid-template-columns: 1.05fr 1fr;
+    gap: clamp(3rem, 6vw, 7rem);
+    align-items: stretch;
+  }
+
+  .contact__title {
+    font-size: clamp(5rem, 10.6vw, 9.5rem);
+  }
+
+  .contact__intro {
+    align-self: center;
+  }
+
+  .contact__main {
+    display: flex;
+    flex-direction: column;
+  }
+  .contact__details {
+    margin-top: auto;
+    padding-top: 3.5rem;
+  }
+}
+
+/* =========================================================
+   9. FOOTER
+   Slightly deeper burgundy than the Contact section above it,
+   with a gold hairline between the two.
+   ========================================================= */
+.footer {
+  padding-inline: var(--gutter);
+  color: var(--cream);
+  background: var(--burgundy-900);
+  border-top: 1px solid rgba(209, 180, 94, 0.45);
+}
+
+.footer__inner {
+  display: grid;
+  gap: 3rem;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-block: clamp(56px, 8vw, 96px);
+}
+
+/* ---------- Brand ---------- */
+.footer__logo {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  line-height: 1;
+}
+.footer__logo em {
+  color: var(--gold);
+}
+
+.footer__tagline {
+  max-width: 36ch;
+  margin-top: 1.25rem;
+  line-height: 1.7;
+  color: rgba(246, 236, 214, 0.8);
+}
+
+.footer__invite {
+  margin-top: 2rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--gold-soft);
+}
+
+/* Outlined pill, same language as the other buttons */
+.footer__btn {
+  display: inline-block;
+  margin-top: 1.25rem;
+  padding: 0.8rem 2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border: 1.5px solid var(--gold);
+  border-radius: 999px;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.footer__btn:hover {
+  background: var(--gold);
+  color: var(--burgundy);
+}
+
+/* ---------- Columns ---------- */
+.footer__heading {
+  margin-bottom: 1.25rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.footer__links {
+  display: grid;
+  gap: 0.75rem;
+}
+.footer__links a,
+.footer__social a {
+  transition:
+    color 0.25s,
+    background 0.25s,
+    border-color 0.25s;
+}
+.footer__links a:hover {
+  color: var(--gold-soft);
+}
+
+.footer__contact {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+  font-style: normal;
+  color: rgba(246, 236, 214, 0.8);
+}
+
+.footer__social {
+  display: flex;
+  gap: 0.75rem;
+}
+.footer__social a {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(209, 180, 94, 0.6);
+  border-radius: 50%;
+}
+.footer__social a:hover {
+  color: var(--burgundy);
+  background: var(--gold);
+  border-color: var(--gold);
+}
+.footer__social svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Copyright ---------- */
+.footer__copy {
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-block: 1.5rem;
+  font-size: 0.85rem;
+  text-align: center;
+  color: rgba(246, 236, 214, 0.6);
+  border-top: 1px solid rgba(209, 180, 94, 0.25);
+}
+
+/* ---------- Responsive ---------- */
+
+/* Tablet: brand across the top, two columns beneath */
+@media (min-width: 600px) {
+  .footer__inner {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Desktop: brand, links and contact side by side */
+@media (min-width: 960px) {
+  .footer__inner {
+    grid-template-columns: 1.5fr 1fr 1.2fr;
+    gap: clamp(3rem, 6vw, 7rem);
+  }
+  .footer__brand {
+    grid-column: auto;
+  }
+}
+
+/* =========================================================
+   10. REDUCED MOTION
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* Hero */
+  .slide,
+  .slide.is-active {
+    transition-duration: 0.01s;
+  }
+  .slide__img,
+  .slide.is-active .slide__img {
+    transform: none;
+    transition: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  /* Menu */
+  .stepper {
+    animation: none;
+  }
+  .tile:hover .tile__img {
+    transform: none;
+  }
+  .order-bar,
+  .order-bar.is-visible {
+    transition: none;
+  }
+
+  /* Story */
+  .story__card img,
+  .story__btn {
+    transition: none;
+  }
+  .story__card:hover img,
+  .story__btn:hover {
+    transform: none;
+  }
+
+  /* Testimonials */
+  .reviews--js .rcard,
+  .reviews--js .rphoto {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .rcard,
+  .rphoto__img {
+    transition: none;
+  }
+  .rcard:hover,
+  .rphoto:hover .rphoto__img {
+    transform: none;
+  }
+
+  /* Seasonal specials */
+  .sp-btn,
+  .dish__img {
+    transition: none;
+  }
+  .sp-btn:hover,
+  .dish:hover .dish__img {
+    transform: none;
+  }
+
+  /* Footer */
+  .footer__btn,
+  .footer__links a,
+  .footer__social a {
+    transition: none;
+  }
+
+  /* Contact */
+  .field__input,
+  .field__label,
+  .contact__send,
+  .contact__send svg {
+    transition: none;
+  }
+  .contact__send:hover svg {
+    transform: none;
+  }
+}

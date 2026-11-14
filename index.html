@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zeebites | Small Chops for Every Occasion</title>
+    <meta name="description"
+      content="Freshly made small chops, party platters and catering by Zeebites." />
+    <meta name="theme-color" content="#450001" />
+
+    <!-- Fonts: Jost for text, Playfair Display for headings and the logo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800&display=swap"
+      rel="stylesheet" />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <!-- =====================================================
+       HEADER / NAV
+       ===================================================== -->
+    <header class="site-header" id="siteHeader">
+
+      <!-- TODO: replace with your real phone number -->
+      <a class="topbar" href="tel:+2348000000000">Order: +234 800 000 0000</a>
+
+      <nav class="nav" aria-label="Main navigation">
+
+        <!-- Desktop: the two lists sit either side of the logo.
+           Mobile: this becomes the full-screen menu. -->
+        <div class="nav__menu" id="navMenu">
+          <ul class="nav__list nav__list--left">
+            <li><a href="#home" class="nav__link is-active"
+                aria-current="page">Home</a></li>
+            <li><a href="#menu" class="nav__link">Our Menu</a></li>
+            <li><a href="#story" class="nav__link">Our Story</a></li>
+          </ul>
+
+          <ul class="nav__list nav__list--right">
+            <li><a href="#testimonials" class="nav__link">Testimonials</a></li>
+            <li><a href="#seasonal" class="nav__link">Seasonal Specials</a></li>
+            <li><a href="#contact" class="nav__link">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Logo. To use an image instead, replace the <span> with:
+           <img src="images/logo.svg" alt="Zeebites" height="56" /> -->
+        <a class="brand" href="#home" aria-label="Zeebites home">
+          <span class="brand__mark">zee<em>bites</em></span>
+        </a>
+
+        <button class="nav__toggle" id="navToggle" type="button"
+          aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+
+      <!-- =====================================================
+         HERO SLIDER
+         ===================================================== -->
+      <section class="hero" id="home" aria-roledescription="carousel"
+        aria-label="Featured at Zeebites">
+
+        <h1 class="visually-hidden">Zeebites: Nigerian small chops and party
+          platters</h1>
+
+        <div class="hero__slides" id="heroSlides" aria-live="off">
+
+          <article class="slide is-active" aria-roledescription="slide"
+            aria-label="1 of 4">
+            <img class="slide__img"
+              src="images/file_00000000046081f4aace77256a4e80dd.png"
+              alt="A tray of freshly fried small chops" />
+            <div class="slide__content">
+              <h2 class="slide__title reveal" style="--i:0">Small Chops For
+                Every Occasion</h2>
+              <p class="slide__text reveal" style="--i:1">Puff puff, samosa and
+                spring rolls, fried fresh and delivered to your party.</p>
+              <a class="btn reveal" style="--i:2" href="#menu">View Our Menu</a>
+            </div>
+          </article>
+
+          <article class="slide" aria-roledescription="slide"
+            aria-label="2 of 4">
+            <img class="slide__img"
+              src="images/file_00000000c49881f48cf0c0ffa7acd08e.png"
+              alt="Golden puff puff piled in a bowl" />
+            <div class="slide__content">
+              <h2 class="slide__title reveal" style="--i:0">Golden. Crispy.
+                Fresh.</h2>
+              <p class="slide__text reveal" style="--i:1">Fried to order and
+                packed hot, never left sitting around.</p>
+              <a class="btn reveal" style="--i:2" href="#contact">Order Now</a>
+            </div>
+          </article>
+
+          <article class="slide" aria-roledescription="slide"
+            aria-label="3 of 4">
+            <img class="slide__img"
+              src="images/file_00000000454081f9a5cc44557221e044.png"
+              alt="A party platter of mixed small chops" />
+            <div class="slide__content">
+              <h2 class="slide__title reveal" style="--i:0">Party Platters,
+                Sorted</h2>
+              <p class="slide__text reveal" style="--i:1">Custom trays for
+                birthdays, weddings, naming ceremonies and office events.</p>
+              <a class="btn reveal" style="--i:2" href="#platters">Book a
+                Platter</a>
+            </div>
+          </article>
+
+          <article class="slide" aria-roledescription="slide"
+            aria-label="4 of 4">
+            <img class="slide__img"
+              src="images/file_00000000046081f4aace77256a4e80dd.png"
+              alt="Peppered gizzard and chicken wings" />
+            <div class="slide__content">
+              <h2 class="slide__title reveal" style="--i:0">Bites You'll Talk
+                About</h2>
+              <p class="slide__text reveal" style="--i:1">Peppered gizzard,
+                chicken wings, spicy fish rolls and more.</p>
+              <a class="btn reveal" style="--i:2" href="#menu">See Our
+                Favourites</a>
+            </div>
+          </article>
+
+          <!-- To add a slide, copy one <article class="slide"> block and paste it here.
+             The dots are generated automatically. -->
+        </div>
+
+        <!-- Dots are added by script.js -->
+        <div class="hero__dots" id="heroDots" role="group"
+          aria-label="Choose slide"></div>
+      </section>
+
+      <!-- =====================================================
+         MENU
+         Change a price in TWO places: data-price (a number, used for the total)
+         and the text inside .item__price (what people see).
+         Delete a <p class="item__flag"> to remove its "Chef's pick" strip.
+         ===================================================== -->
+      <section class="menu" id="menu" aria-labelledby="menuTitle">
+        <div class="menu__inner">
+
+          <header class="menu__head">
+            <h2 class="menu__title" id="menuTitle">Choose your small chops</h2>
+            <p class="menu__text">Add what you like, then send your order on
+              WhatsApp. We confirm your total and delivery time before we start
+              frying.</p>
+          </header>
+
+          <!-- Category tiles: each one jumps to its list below -->
+          <nav class="tiles" aria-label="Menu categories">
+            <a class="tile" href="#fried">
+              <img class="tile__img"
+                src="images/file_000000004028822f8571e2365e99838c.png" alt
+                loading="lazy" />
+              <span class="tile__label">
+                <span class="tile__count">4 items</span>
+                <span class="tile__name">Fried favourites</span>
+              </span>
+            </a>
+            <a class="tile" href="#peppered">
+              <img class="tile__img"
+                src="images/file_000000001598822fbc64877747964ae0.jpg" alt
+                loading="lazy" />
+              <span class="tile__label">
+                <span class="tile__count">3 items</span>
+                <span class="tile__name">Peppered bites</span>
+              </span>
+            </a>
+            <a class="tile" href="#platters">
+              <img class="tile__img"
+                src="images/file_000000006fd0822fa789c91fc3c4ec41.png" alt
+                loading="lazy" />
+              <span class="tile__label">
+                <span class="tile__count">2 items</span>
+                <span class="tile__name">Platters for sharing</span>
+              </span>
+            </a>
+          </nav>
+
+          <!-- ============ FRIED (photo left, list right) ============ -->
+          <div class="cat" id="fried">
+            <figure class="cat__photo">
+              <img src="images/WhatsApp-Image-2025-10-20-at-5.34.12-PM.jpeg"
+                alt="A tray of freshly fried small chops" loading="lazy" />
+            </figure>
+
+            <div class="cat__list">
+              <h3 class="cat__title">Fried favourites</h3>
+              <ul class="items">
+
+                <li class="item" data-id="puff-puff" data-name="Puff Puff"
+                  data-price="1500">
+                  <p class="item__flag">Chef's pick</p>
+                  <div class="item__row">
+                    <img class="item__thumb"
+                      src="images/file_00000000be80822f84ba2f871aeaa3cf.png"
+                      alt="Golden puff puff" width="64" height="64"
+                      loading="lazy" />
+                    <div class="item__info">
+                      <h4 class="item__name">Puff Puff</h4>
+                      <p class="item__desc">Soft golden dough balls with a light
+                        dusting of sugar.</p>
+                      <p class="item__unit">Full tray</p>
+                    </div>
+                    <div class="item__buy">
+                      <span class="item__price">$25</span>
+                      <div class="item__action">
+                        <button class="order-btn" type="button">Order</button>
+                        <div class="stepper" hidden>
+                          <button class="stepper__btn" type="button"
+                            data-step="-1"
+                            aria-label="Remove one Puff Puff">&minus;</button>
+                          <span class="stepper__qty" aria-live="polite">1</span>
+                          <button class="stepper__btn" type="button"
+                            data-step="1"
+                            aria-label="Add one more Puff Puff">+</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="item" data-id="samosa" data-name="Samosa"
+                  data-price="3000">
+                  <div class="item__row">
+                    <img class="item__thumb"
+                      src="images/butter_samosa-e1503561620296.jpg"
+                      alt="Crispy beef samosas" width="64" height="64"
+                      loading="lazy" />
+                    <div class="item__info">
+                      <h4 class="item__name">Samosa</h4>
+                      <p class="item__desc">Crisp pastry filled with spiced
+                        minced beef and vegetables.</p>
+                      <p class="item__unit">Tray of 25</p>
+                    </div>
+                    <div class="item__buy">
+                      <span class="item__price">$30</span>
+                      <div class="item__action">
+                        <button class="order-btn" type="button">Order</button>
+                        <div class="stepper" hidden>
+                          <button class="stepper__btn" type="button"
+                            data-step="-1"
+                            aria-label="Remove one Samosa">&minus;</button>
+                          <span class="stepper__qty" aria-live="polite">1</span>
+                          <button class="stepper__btn" type="button"
+                            data-step="1"
+                            aria-label="Add one more Samosa">+</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="item" data-id="spring-rolls" data-name="Spring Rolls"
+                  data-price="3000">
+                  <div class="item__row">
+                    <img class="item__thumb"
+                      src="images/file_00000000518c822fb60f9bbb3c7dfcfd.png"
+                      alt="Crunchy chicken spring rolls" width="64" height="64"
+                      loading="lazy" />
+                    <div class="item__info">
+                      <h4 class="item__name">Spring Rolls</h4>
+                      <p class="item__desc">Chicken and vegetable filling in a
+                        shatter-crisp wrapper.</p>
+                      <p class="item__unit">Tray of 15</p>
+                    </div>
+                    <div class="item__buy">
+                      <span class="item__price">$20</span>
+                      <div class="item__action">
+                        <button class="order-btn" type="button">Order</button>
+                        <div class="stepper" hidden>
+                          <button class="stepper__btn" type="button"
+                            data-step="-1"
+                            aria-label="Remove one Spring Rolls">&minus;</button>
+                          <span class="stepper__qty" aria-live="polite">1</span>
+                          <button class="stepper__btn" type="button"
+                            data-step="1"
+                            aria-label="Add one more Spring Rolls">+</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="item" data-id="fish-rolls" data-name="Fish Rolls"
+                  data-price="3000">
+                  <div class="item__row">
+                    <img class="item__thumb"
+                      src="images/1763468706fish-pie-recipe-main-photo.jpg"
+                      alt="Flaky fish rolls" width="64" height="64"
+                      loading="lazy" />
+                    <div class="item__info">
+                      <h4 class="item__name">Fish Pies</h4>
+                      <p class="item__desc">Flaky pastry around seasoned fish,
+                        finished with a little pepper.</p>
+                      <p class="item__unit">Tray of 25</p>
+                    </div>
+                    <div class="item__buy">
+                      <span class="item__price">$30</span>
+                      <div class="item__action">
+                        <button class="order-btn" type="button">Order</button>
+                        <div class="stepper" hidden>
+                          <button class="stepper__btn" type="button"
+                            data-step="-1"
+                            aria-label="Remove one Fish Rolls">&minus;</button>
+                          <span class="stepper__qty" aria-live="polite">1</span>
+                          <button class="stepper__btn" type="button"
+                            data-step="1"
+                            aria-label="Add one more Fish Rolls">+</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+
+              </ul>
+            </div>
+          </div>
+
+          <!-- ============ PEPPERED (list left, photo right) ============ -->
+          <div class="cat cat--reverse" id="peppered">
+            <figure class="cat__photo">
+              <img src="images/file_000000001598822fbc64877747964ae0.jpg"
+                alt="Peppered gizzard and chicken wings" loading="lazy" />
+            </figure>
+
+            <div class="cat__list">
+              <h3 class="cat__title">Peppered bites</h3>
+              <ul class="items">
+
+                <li class="item" data-id="peppered-gizzard"
+                  data-name="Peppered Gizzard" data-price="3500">
+                  <div class="item__row">
+                    <img class="item__thumb"
+                      src="images/file_00000000975c822f901ec66f50122559.png"
+                      alt="Peppered gizzard" width="64" height="64"
+                      loading="lazy" />
+                    <div class="item__info">
+                      <h4 class="item__name">Peppered Gizzard</h4>
+                      <p class="item__desc">Tender gizzard tossed in a smoky,
+                        hot pepper sauce.</p>
+                      <p class="item__unit">Medium bowl</p>
+                    </div>
+                    <div class="item__buy">
+                      <span class="item__price">$35</span>
+                      <div class="item__action">
+                        <button class="order-btn" type="button">Order</button>
+                        <div class="stepper" hidden>
+                          <button class="stepper__btn" type="button"
+                            data-step="-1"
+                            aria-label="Remove one Peppered Gizzard">&minus;</button>
+                          <span class="stepper__qty" aria-live="polite">1</span>
+                          <button class="stepper__btn" type="button"
+                            data-step="1"
+                            aria-label="Add one more Peppered Gizzard">+</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="item" data-id="chicken-wings"
+                  data-name="Chicken Wings" data-price="4500">
+                  <p class="item__flag">Chef's pick</p>
+                  <div class="item__row">
+                    <img class="item__thumb"
+                      src="images/Spicy-Chicken-Wings-IG-1.jpg"
+                      alt="Glazed chicken wings" width="64" height="64"
+                      loading="lazy" />
+                    <div class="item__info">
+                      <h4 class="item__name">Chicken Wings</h4>
+                      <p class="item__desc">Marinated, fried, then coated in a
+                        sticky pepper glaze.</p>
+                      <p class="item__unit">10 pieces</p>
+                    </div>
+                    <div class="item__buy">
+                      <span class="item__price">$40</span>
+                      <div class="item__action">
+                        <button class="order-btn" type="button">Order</button>
+                        <div class="stepper" hidden>
+                          <button class="stepper__btn" type="button"
+                            data-step="-1"
+                            aria-label="Remove one Chicken Wings">&minus;</button>
+                          <span class="stepper__qty" aria-live="polite">1</span>
+                          <button class="stepper__btn" type="button"
+                            data-step="1"
+                            aria-label="Add one more Chicken Wings">+</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="item" data-id="peppered-snail"
+                  data-name="Chin Chin" data-price="6000">
+                  <div class="item__row">
+                    <img class="item__thumb"
+                      src="images/file_0000000040a0822fa822ec814ac9bcea.png"
+                      alt="Peppered snail" width="64" height="64"
+                      loading="lazy" />
+                    <div class="item__info">
+                      <h4 class="item__name">Chin Chin</h4>
+                      <p class="item__desc">Large tray of delicious, crispy rich
+                        flavored Chin Chin</p>
+                      <p class="item__unit">Full tray</p>
+                    </div>
+                    <div class="item__buy">
+                      <span class="item__price">$20</span>
+                      <div class="item__action">
+                        <button class="order-btn" type="button">Order</button>
+                        <div class="stepper" hidden>
+                          <button class="stepper__btn" type="button"
+                            data-step="-1"
+                            aria-label="Remove one tray of Chin Chin">&minus;</button>
+                          <span class="stepper__qty" aria-live="polite">1</span>
+                          <button class="stepper__btn" type="button"
+                            data-step="1"
+                            aria-label="Add extra Chin Chin">+</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+
+              </ul>
+            </div>
+          </div>
+
+          <!-- ============ PLATTERS (photo left, list right) ============ -->
+          <div class="cat" id="platters">
+            <figure class="cat__photo">
+              <img
+                src="images/18-Nigerian-party-appetizers-small-chops-2-3-595x793.jpg.webp"
+                alt="A party platter of mixed small chops" loading="lazy" />
+            </figure>
+
+            <div class="cat__list">
+              <h3 class="cat__title">Platters for sharing</h3>
+              <ul class="items">
+
+                <li class="item" data-id="mini-platter" data-name="Mini Platter"
+                  data-price="9500">
+                  <div class="item__row">
+                    <img class="item__thumb" src="images/menu-mini-platter.jpg"
+                      alt="Mini small chops platter" width="64" height="64"
+                      loading="lazy" />
+                    <div class="item__info">
+                      <h4 class="item__name">Mini Platter</h4>
+                      <p class="item__desc">A bit of everything: puff puff,
+                        samosa, spring rolls and wings.</p>
+                      <p class="item__unit">Serves 4</p>
+                    </div>
+                    <div class="item__buy">
+                      <span class="item__price">$200</span>
+                      <div class="item__action">
+                        <button class="order-btn" type="button">Order</button>
+                        <div class="stepper" hidden>
+                          <button class="stepper__btn" type="button"
+                            data-step="-1"
+                            aria-label="Remove one Mini Platter">&minus;</button>
+                          <span class="stepper__qty" aria-live="polite">1</span>
+                          <button class="stepper__btn" type="button"
+                            data-step="1"
+                            aria-label="Add one more Mini Platter">+</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="item" data-id="party-platter"
+                  data-name="Party Platter" data-price="22000">
+                  <p class="item__flag">Chef's pick</p>
+                  <div class="item__row">
+                    <img class="item__thumb" src="images/menu-party-platter.jpg"
+                      alt="Large party platter" width="64" height="64"
+                      loading="lazy" />
+                    <div class="item__info">
+                      <h4 class="item__name">Party Platter</h4>
+                      <p class="item__desc">Our full spread with gizzard, fish
+                        rolls and dips, packed for a crowd.</p>
+                      <p class="item__unit">Serves 10</p>
+                    </div>
+                    <div class="item__buy">
+                      <span class="item__price">$250</span>
+                      <div class="item__action">
+                        <button class="order-btn" type="button">Order</button>
+                        <div class="stepper" hidden>
+                          <button class="stepper__btn" type="button"
+                            data-step="-1"
+                            aria-label="Remove one Party Platter">&minus;</button>
+                          <span class="stepper__qty" aria-live="polite">1</span>
+                          <button class="stepper__btn" type="button"
+                            data-step="1"
+                            aria-label="Add one more Party Platter">+</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- =====================================================
+         OUR STORY
+         The text below is a draft: add your real story, founder name or year.
+         ===================================================== -->
+      <section class="story" id="story" aria-labelledby="storyTitle">
+
+        <!-- Part 1: intro + gallery -->
+        <div class="story__light">
+          <div class="story__wrap">
+
+            <div class="story__intro">
+              <div class="story__copy">
+                <p class="story__label">Our story</p>
+
+                <h2 class="story__title" id="storyTitle">
+                  Food that tastes like <em>home</em>, cooked with pride.
+                </h2>
+
+                <p class="story__text">
+                  Every celebration we grew up around had one thing in common: a
+                  table of small chops that disappeared first.
+                  Zeebites is our way of bringing that table to yours, with the
+                  bold, warm flavours of Nigerian cooking.
+                </p>
+                <p class="story__text">
+                  We season generously, fry in small batches and build our
+                  sauces the traditional way, with real pepper,
+                  ginger, onions and patience. For us, Nigerian food is how we
+                  say welcome, congratulations and thank you.
+                </p>
+              </div>
+
+              <div class="story__media">
+                <figure class="story__arch">
+                  <img src="images/file_0000000008b0820ea0b4f41118dee51f.png"
+                    alt="A Zeebites cook plating fresh small chops"
+                    loading="lazy" />
+                </figure>
+                <figure class="story__inset">
+                  <img src="images/istockphoto-529561697-612x612.jpg"
+                    alt="Fresh peppers and spices used in our cooking"
+                    loading="lazy" />
+                </figure>
+              </div>
+            </div>
+
+            <ul class="story__trio">
+              <li class="story__card">
+                <figure>
+                  <img
+                    src="images/rough-puff-pastry-dough-during-rolling-and-folding-process.webp"
+                    alt="Hands rolling dough for puff puff" loading="lazy" />
+                  <figcaption>
+                    <strong>Family recipes</strong>
+                    <span>Traditional seasoning and technique, no
+                      shortcuts.</span>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="story__card">
+                <figure>
+                  <img src="images/images (1).jpg"
+                    alt="Fresh ingredients laid out on a counter"
+                    loading="lazy" />
+                  <figcaption>
+                    <strong>Fresh ingredients</strong>
+                    <span>Bought fresh and prepared the same day.</span>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="story__card">
+                <figure>
+                  <img src="images/images.jpg"
+                    alt="Friends sharing a platter of small chops"
+                    loading="lazy" />
+                  <figcaption>
+                    <strong>Made for gatherings</strong>
+                    <span>From a box for two to a tray for the whole
+                      party.</span>
+                  </figcaption>
+                </figure>
+              </li>
+            </ul>
+
+          </div>
+        </div>
+
+        <!-- Part 2: burgundy band -->
+        <div class="story__band">
+          <div class="story__band-copy">
+            <h3 class="story__band-title">Cooked the way it's meant to be</h3>
+            <p class="story__band-text">
+              Behind every order is the same promise: honest ingredients, bold
+              flavour and food packed
+              the way we'd serve our own family.
+            </p>
+
+            <ul class="story__values">
+              <li><strong>Authentic flavour</strong><span>Recipes rooted in
+                  Nigerian kitchens and celebrations.</span></li>
+              <li><strong>Fried to order</strong><span>Made in small batches and
+                  packed hot.</span></li>
+              <li><strong>Made for sharing</strong><span>Every box and platter
+                  is built for the table.</span></li>
+            </ul>
+
+            <a class="story__btn" href="#menu">See the menu</a>
+          </div>
+
+          <figure class="story__band-img">
+            <img src="images/c2dc15901bb006fef3af60759d9a340d.jpg"
+              alt="A full spread of Nigerian small chops on a table"
+              loading="lazy" />
+          </figure>
+        </div>
+      </section>
+
+      <!-- =====================================================
+         TESTIMONIALS
+         Keep data-initials in sync with the name (shown if an avatar image is missing).
+         ===================================================== -->
+      <section class="reviews" id="testimonials" aria-labelledby="reviewsTitle">
+        <div class="reviews__inner">
+
+          <header class="reviews__head">
+            <p class="reviews__label"><span class="reviews__dot"
+                aria-hidden="true"></span>Testimonials</p>
+            <h2 class="reviews__title" id="reviewsTitle">What they're
+              saying</h2>
+            <p class="reviews__sub">Real orders, real tables. Here's what
+              Zeebites customers say about the food.</p>
+          </header>
+
+          <div class="reviews__cols">
+
+            <!-- Column 1 -->
+            <div class="reviews__col">
+
+              <article class="rphoto">
+                <img class="rphoto__img"
+                  src="images/puff-puff-image-1-500x375.jpg"
+                  alt="A tray of freshly fried small chops" loading="lazy" />
+                <span class="rphoto__brand"
+                  aria-hidden="true">zee<em>bites</em></span>
+                <div class="rphoto__body">
+                  <p class="rphoto__tag">Customer favourite</p>
+                  <h3 class="rphoto__title">Small chops that steal the show</h3>
+                </div>
+              </article>
+
+              <article class="rcard">
+                <span class="rcard__quote" aria-hidden="true">&ldquo;</span>
+                <div class="rcard__who">
+                  <span class="avatar" data-initials="AO">
+                    <img src="images/avatar-1.jpg" alt width="48" height="48" />
+                  </span>
+                  <div>
+                    <p class="rcard__name">Adaeze Okafor</p>
+                    <p class="rcard__role">Birthday host</p>
+                  </div>
+                </div>
+                <blockquote class="rcard__text">
+                  <p>I ordered the Mini Platter for my sister's birthday and it
+                    was gone in minutes. The puff puff was soft and still hot,
+                    and everyone asked where it came from.</p>
+                </blockquote>
+              </article>
+
+              <article class="rcard">
+                <span class="rcard__quote" aria-hidden="true">&ldquo;</span>
+                <div class="rcard__who">
+                  <span class="avatar" data-initials="TB">
+                    <img src="images/avatar-2.jpg" alt width="48" height="48" />
+                  </span>
+                  <div>
+                    <p class="rcard__name">Tunde Bakare</p>
+                    <p class="rcard__role">Office manager</p>
+                  </div>
+                </div>
+                <blockquote class="rcard__text">
+                  <p>We order for our Friday team lunch. The samosa and spring
+                    rolls always arrive crisp and on time, and the portions are
+                    generous. It has become a tradition.</p>
+                </blockquote>
+              </article>
+
+            </div>
+
+            <!-- Column 2 -->
+            <div class="reviews__col">
+
+              <article class="rcard">
+                <span class="rcard__quote" aria-hidden="true">&ldquo;</span>
+                <div class="rcard__who">
+                  <span class="avatar" data-initials="NE">
+                    <img src="images/avatar-3.jpg" alt width="48" height="48" />
+                  </span>
+                  <div>
+                    <p class="rcard__name">Ngozi Eze</p>
+                    <p class="rcard__role">Event planner</p>
+                  </div>
+                </div>
+                <blockquote class="rcard__text">
+                  <p>The Party Platter made my client's naming ceremony so easy.
+                    It was beautifully packed, and the peppered gizzard had real
+                    heat, exactly how it should.</p>
+                </blockquote>
+              </article>
+
+              <article class="rcard">
+                <span class="rcard__quote" aria-hidden="true">&ldquo;</span>
+                <div class="rcard__who">
+                  <span class="avatar" data-initials="CN">
+                    <img src="images/avatar-4.jpg" alt width="48" height="48" />
+                  </span>
+                  <div>
+                    <p class="rcard__name">Chidi Nwosu</p>
+                    <p class="rcard__role">Repeat customer</p>
+                  </div>
+                </div>
+                <blockquote class="rcard__text">
+                  <p>The chicken wings are sticky, spicy and properly seasoned
+                    all the way through. I have reordered more times than I can
+                    count and it has never been average.</p>
+                  <p>Delivery is always on time too.</p>
+                </blockquote>
+              </article>
+
+              <article class="rcard">
+                <span class="rcard__quote" aria-hidden="true">&ldquo;</span>
+                <div class="rcard__who">
+                  <span class="avatar" data-initials="FA">
+                    <img src="images/avatar-5.jpg" alt width="48" height="48" />
+                  </span>
+                  <div>
+                    <p class="rcard__name">Funmi Adeyemi</p>
+                    <p class="rcard__role">First-time customer</p>
+                  </div>
+                </div>
+                <blockquote class="rcard__text">
+                  <p>I tried Zeebites after a friend's party and ordered the
+                    next week. The fish rolls were flaky, well seasoned and
+                    tasted like something from home.</p>
+                </blockquote>
+              </article>
+
+            </div>
+
+            <!-- Column 3 -->
+            <div class="reviews__col">
+
+              <article class="rcard">
+                <span class="rcard__quote" aria-hidden="true">&ldquo;</span>
+                <div class="rcard__who">
+                  <span class="avatar" data-initials="IM">
+                    <img src="images/avatar-6.jpg" alt width="48" height="48" />
+                  </span>
+                  <div>
+                    <p class="rcard__name">Ibrahim Musa</p>
+                    <p class="rcard__role">Community event organiser</p>
+                  </div>
+                </div>
+                <blockquote class="rcard__text">
+                  <p>We catered our end-of-year gathering with two party
+                    platters and nobody went hungry. They kept in touch on
+                    WhatsApp the whole way, which made things stress-free.</p>
+                </blockquote>
+              </article>
+
+              <article class="rphoto">
+                <img class="rphoto__img"
+                  src="images/3c101a961c80239c54d154326fb96498.webp"
+                  alt="A party platter of Nigerian small chops"
+                  loading="lazy" />
+                <span class="rphoto__brand"
+                  aria-hidden="true">zee<em>bites</em></span>
+                <div class="rphoto__body">
+                  <p class="rphoto__tag">Made for sharing</p>
+                  <h3 class="rphoto__title">Party platters, packed with
+                    care</h3>
+                </div>
+              </article>
+
+              <article class="rcard">
+                <span class="rcard__quote" aria-hidden="true">&ldquo;</span>
+                <div class="rcard__who">
+                  <span class="avatar" data-initials="BU">
+                    <img src="images/avatar-7.jpg" alt width="48" height="48" />
+                  </span>
+                  <div>
+                    <p class="rcard__name">Blessing Udoh</p>
+                    <p class="rcard__role">Customer</p>
+                  </div>
+                </div>
+                <blockquote class="rcard__text">
+                  <p>Ordering on WhatsApp was simple. They confirmed my total
+                    and delivery time quickly, and the food arrived hot, fresh
+                    and neatly packed.</p>
+                </blockquote>
+              </article>
+
+            </div>
+          </div>
+
+          <!-- Phones only: script.js shows or hides the extra reviews with this button -->
+          <div class="reviews__more" hidden>
+            <button class="reviews__more-btn" type="button"
+              aria-expanded="false">Show more reviews</button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- =====================================================
+         SEASONAL SPECIAL (Thanksgiving)
+         Change a price in the visible .dish__price AND the button's data-price.
+         ===================================================== -->
+      <section class="sp" id="seasonal" aria-labelledby="spTitle">
+
+        <div class="sp-hero">
+          <p class="sp-hero__label">Thanksgiving special</p>
+
+          <h2 class="sp-title" id="spTitle">
+            <span class="sp-title__line"><em>th</em>anks</span>
+            <span class="sp-title__line">g<em>i</em>ving</span>
+          </h2>
+
+          <p class="sp-hero__sub">Small Chops Boxes</p>
+          <p class="sp-hero__text">Freshly prepared small chops for your family
+            gatherings and celebrations.</p>
+        </div>
+
+        <div class="sp-boxes" id="boxes">
+          <div class="sp-wrap">
+            <div class="sp-grid">
+
+              <!-- Harvest Starter -->
+              <article class="dish">
+
+                <div class="dish__top">
+                  <h3
+                    class="dish__name"><em>Harvest</em><span>Starter</span></h3>
+                  <ul class="dish__list">
+                    <li><b>4</b> spring rolls</li>
+                    <li><b>4</b> samosas</li>
+                    <li><b>4</b> mini meat pies</li>
+                    <li><b>2</b> spicy chicken</li>
+                    <li><b>8</b> puff puff</li>
+                  </ul>
+                </div>
+
+                <div class="dish__foot">
+                  <p class="dish__price">$40</p>
+                  <p class="dish__for">Perfect for 1&ndash;2 people</p>
+                  <a class="sp-btn sp-btn--gold sp-btn--small" href="#boxes"
+                    data-order data-box="Harvest Starter" data-price="$40">Order
+                    this box</a>
+                </div>
+              </article>
+
+              <!-- Gratitude Box -->
+              <article class="dish dish--right">
+
+                <div class="dish__top">
+                  <h3 class="dish__name"><em>Gratitude</em><span>Box</span></h3>
+                  <ul class="dish__list">
+                    <li><b>8</b> spring rolls</li>
+                    <li><b>8</b> samosas</li>
+                    <li><b>8</b> mini meat pies</li>
+                    <li><b>4</b> spicy chicken</li>
+                    <li><b>16</b> puff puff</li>
+                  </ul>
+                </div>
+
+                <div class="dish__foot">
+                  <p class="dish__price">$70</p>
+                  <p class="dish__for">Great for small gatherings</p>
+                  <a class="sp-btn sp-btn--gold sp-btn--small" href="#boxes"
+                    data-order data-box="Gratitude Box" data-price="$70">Order
+                    this box</a>
+                </div>
+              </article>
+
+              <!-- Family Table Feast -->
+              <article class="dish">
+
+                <div class="dish__top">
+                  <h3
+                    class="dish__name"><span>Family</span><em>Table</em><span>Feast</span></h3>
+                  <ul class="dish__list">
+                    <li><b>12</b> spring rolls</li>
+                    <li><b>12</b> samosas</li>
+                    <li><b>18</b> mini meat pies</li>
+                    <li><b>12</b> spicy chicken</li>
+                    <li><b>20</b> puff puff</li>
+                  </ul>
+                </div>
+
+                <div class="dish__foot">
+                  <p class="dish__price">$100</p>
+                  <p class="dish__for">Perfect for 4&ndash;6 people</p>
+                  <a class="sp-btn sp-btn--gold sp-btn--small" href="#boxes"
+                    data-order data-box="Family Table Feast"
+                    data-price="$100">Order this box</a>
+                </div>
+              </article>
+
+              <!-- The Cornucopia Box -->
+              <article class="dish dish--right">
+
+                <div class="dish__top">
+                  <h3
+                    class="dish__name"><em>The</em><span>Cornucopia</span><span>Box</span></h3>
+                  <ul class="dish__list">
+                    <li><b>20</b> spring rolls</li>
+                    <li><b>20</b> samosas</li>
+                    <li><b>20</b> mini meat pies</li>
+                    <li><b>20</b> spicy chicken</li>
+                    <li><b>40</b> puff puff</li>
+                  </ul>
+                </div>
+
+                <div class="dish__foot">
+                  <p class="dish__price">$150</p>
+                  <p class="dish__for">Over 120 pieces &middot; ideal for big
+                    gatherings</p>
+                  <a class="sp-btn sp-btn--gold sp-btn--small" href="#boxes"
+                    data-order data-box="The Cornucopia Box"
+                    data-price="$150">Order this box</a>
+                </div>
+              </article>
+
+              <!-- Golden Harvest Half Pan (wide card) -->
+              <article class="dish dish--wide">
+
+                <div class="dish__top">
+                  <h3 class="dish__name"><em>Golden Harvest</em><span>Half
+                      Pan</span></h3>
+                  <p class="dish__text">The perfect sweet addition. Freshly
+                    fried, sweet and <b>fluffy puff puff</b>.</p>
+                </div>
+
+                <div class="dish__foot">
+                  <p class="dish__price">$25</p>
+                  <a class="sp-btn sp-btn--gold sp-btn--small" href="#boxes"
+                    data-order data-box="Golden Harvest Half Pan"
+                    data-price="$25">Add to my order</a>
+                </div>
+              </article>
+
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- =====================================================
+         CONTACT
+         Replace each [bracketed placeholder] with your real details.
+         To make a line clickable, wrap it in a link, for example:
+           <p><a href="tel:+1XXXXXXXXXX">+1 XXX XXX XXXX</a></p>
+           <p><a href="mailto:you@yourdomain.com">you@yourdomain.com</a></p>
+         ===================================================== -->
+      <section class="contact" id="contact" aria-labelledby="contactTitle">
+        <div class="contact__inner">
+
+          <!-- Left: oversized heading -->
+          <div class="contact__intro">
+            <h2 class="contact__title" id="contactTitle">
+              <span class="contact__line">Let&rsquo;s</span>
+              <span class="contact__line contact__line--indent">talk</span>
+              <span class="contact__line">food</span>
+
+              <!-- Decorative gold circle with a thin half-circle outline -->
+              <svg class="contact__ornament" viewBox="0 0 130 112"
+                aria-hidden="true" focusable="false">
+                <circle cx="54" cy="15" r="15" class="contact__ornament-dot" />
+                <path d="M8 36 L120 100 A64.5 64.5 0 0 1 8 36 Z"
+                  class="contact__ornament-arc" />
+              </svg>
+            </h2>
+          </div>
+
+          <!-- Right: form, then contact details -->
+          <div class="contact__main">
+
+            <form class="contact__form" id="contactForm">
+
+              <div class="field">
+                <label class="field__label" for="cName">Full name<span
+                    class="field__req" aria-hidden="true">*</span></label>
+                <input class="field__input" id="cName" name="name" type="text"
+                  autocomplete="name" required />
+              </div>
+
+              <div class="contact__pair">
+                <div class="field">
+                  <label class="field__label" for="cEmail">Email<span
+                      class="field__req" aria-hidden="true">*</span></label>
+                  <input class="field__input" id="cEmail" name="email"
+                    type="email" autocomplete="email" required />
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="cPhone">Phone /
+                    WhatsApp</label>
+                  <input class="field__input" id="cPhone" name="phone"
+                    type="tel" autocomplete="tel" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="cMessage">Message<span
+                    class="field__req" aria-hidden="true">*</span></label>
+                <textarea class="field__input" id="cMessage" name="message"
+                  rows="2" required></textarea>
+              </div>
+
+              <div class="contact__actions">
+                <p class="contact__note">Menu questions, party orders or
+                  catering? Sending opens WhatsApp with your message ready to
+                  go.</p>
+
+                <button class="contact__send" type="submit"
+                  aria-label="Send message">
+                  <svg viewBox="0 0 48 20" aria-hidden="true" focusable="false">
+                    <path d="M1 10h45M37 1l9 9-9 9" />
+                  </svg>
+                </button>
+              </div>
+
+              <p class="contact__status" id="contactStatus" role="status"
+                aria-live="polite"></p>
+            </form>
+
+            <div class="contact__details">
+              <div class="detail">
+                <h3 class="detail__title">Orders &amp; enquiries</h3>
+                <p>346-715-9206</p>
+                <p>346-270-5671</p>
+                <p>atibakayode2000@gmail.com</p>
+              </div>
+
+              <div class="detail">
+                <h3 class="detail__title">Visit us</h3>
+                <p>Delivery across Houston, Texas</p>
+                <p>24 hours</p>
+                <p>[Add your social media handle]</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- =====================================================
+       FOOTER
+       Replace each [bracketed placeholder] with your real details.
+       Social links use "#" for now: swap in your real profile URLs.
+       ===================================================== -->
+    <footer class="footer">
+      <div class="footer__inner">
+
+        <div class="footer__brand">
+          <a class="footer__logo" href="#home"
+            aria-label="Zeebites home">zee<em>bites</em></a>
+          <p class="footer__tagline">Small chops and party platters with bold
+            Nigerian flavour, fried fresh and packed for your table.</p>
+          <p class="footer__invite">Hungry? Explore the menu or place an order
+            today.</p>
+          <a class="footer__btn" href="#menu">View our menu</a>
+        </div>
+
+        <nav class="footer__col" aria-label="Footer">
+          <h2 class="footer__heading">Quick links</h2>
+          <ul class="footer__links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Our Menu</a></li>
+            <li><a href="#story">Our Story</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#seasonal">Seasonal Specials</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__col">
+          <h2 class="footer__heading">Get in touch</h2>
+          <address class="footer__contact">
+            <p>atibakayode2000@gmail.com</p>
+            <p>346-715-9206</p>
+            <p>Delivery across Houston, Texas</p>
+          </address>
+
+          <h2 class="footer__heading">Follow us</h2>
+          <ul class="footer__social">
+            <li>
+              <a href="#" aria-label="Zeebites on Instagram">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="0.6" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="#" aria-label="Zeebites on Facebook">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path
+                    d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="#" aria-label="Zeebites on WhatsApp">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path
+                    d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z" />
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <p class="footer__copy">&copy; 2026 Zeebites. All rights reserved.</p>
+    </footer>
+
+    <!-- =====================================================
+       ORDER BAR (menu)
+       Slides up from the bottom once something is added.
+       ===================================================== -->
+    <div class="order-bar" id="orderBar" aria-hidden="true" inert>
+      <div class="order-bar__info" role="status">
+        <span class="order-bar__count" id="orderCount">0 items</span>
+        <strong class="order-bar__total" id="orderTotal">$0</strong>
+      </div>
+      <button class="order-bar__clear" id="orderClear"
+        type="button">Clear</button>
+      <a class="order-bar__send" id="orderSend" href="#" target="_blank"
+        rel="noopener">Send order<span class="order-bar__long"> on
+          WhatsApp</span></a>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
