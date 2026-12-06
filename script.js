@@ -6,7 +6,7 @@
      ======================================================= */
   const SETTINGS = {
     // Your WhatsApp number: country code + number, digits only (no + or spaces).
-    whatsappNumber: "3467159206",
+    whatsappNumber: "13467159206",
     businessName: "Zeebites",
     // Symbol shown in the menu total and the order message.
     // If you change it, also change the prices written in index.html.
